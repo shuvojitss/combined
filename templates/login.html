@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login / Signup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="tab-header">
+            <a href="{{ url_for('login') }}" class="tab {% if request.path == '/login' %}active{% endif %}">Sign In</a>
+            <a href="{{ url_for('signup') }}" class="tab {% if request.path == '/signup' %}active{% endif %}">Sign Up</a>
+        </div>
+
+        <div class="form-box">
+            <h2>{{ 'Login' if request.path == '/login' else 'Signup' }}</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                <ul class="flashes">
+                  {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ request.path }}">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">{{ 'Login' if request.path == '/login' else 'Signup' }}</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

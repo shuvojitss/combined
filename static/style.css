@@ -1,0 +1,105 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #d6ebfc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+/* Slightly wider and taller container */
+.container {
+    width: 420px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+    padding: 36px 30px;
+}
+
+/* Tab header spacing adjusted */
+.tab-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.tab {
+    width: 50%;
+    text-align: center;
+    padding: 14px;
+    font-weight: 600;
+    font-size: 17px;
+    text-decoration: none;
+    color: #007BFF;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.tab.active {
+    background-color: #146cca;
+    color: white;
+}
+
+/* Heading larger */
+.form-box h2 {
+    text-align: center;
+    color: #0e65c2;
+    font-size: 24px;
+    margin-bottom: 28px;
+}
+
+/* Input and button styles scaled */
+input[type="text"],
+input[type="password"],
+button[type="submit"] {
+    width: 100%;
+    display: block;
+    padding: 14px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+/* Input specifically */
+input[type="text"],
+input[type="password"] {
+    border: 1px solid #ccc;
+    background-color: #f3f7ff;
+    transition: border-color 0.2s, background-color 0.2s;
+    outline: none;
+}
+
+input:focus {
+    border-color: #007BFF;
+    background-color: white;
+}
+
+/* Button specifically */
+button[type="submit"] {
+    background-color: #0f6ed3;
+    color: white;
+    border: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    margin-bottom: 0;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Flash messages */
+.flashes {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 18px 0;
+    color: red;
+    font-size: 15px;
+    text-align: center;
+}
